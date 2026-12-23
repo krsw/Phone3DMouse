@@ -1,0 +1,40 @@
+﻿# Mova3D のアドインを、導入済みの Fusion / FreeCAD / Blender にコピーする。
+$ErrorActionPreference = 'Stop'
+
+$script:installed = 0
+
+function Copy-Plugin($Source, $Destination, $Label) {
+    New-Item -ItemType Directory -Force -Path $Destination | Out-Null
+    Copy-Item -Path (Join-Path $PSScriptRoot "$Source\*") -Destination $Destination -Force -Exclude '__pycache__'
+    Copy-Item -Path (Join-Path $PSScriptRoot 'mova3d_core.py') -Destination $Destination -Force
+    Write-Host "導入しました: $Label -> $Destination"
+    $script:installed++
+}
+
+$fusion = Join-Path $env:APPDATA 'Autodesk\Autodesk Fusion 360\API\AddIns'
+if (Test-Path $fusion) { Copy-Plugin 'fusion' (Join-Path $fusion 'Mova3D') 'Autodesk Fusion' }
+
+$freecad = Join-Path $env:APPDATA 'FreeCAD'
+if (Test-Path $freecad) {
+    # 1.1 以降は v1-1 のようなバージョン別フォルダを使う
+    $roots = @($freecad) + @(Get-ChildItem $freecad -Directory -Filter 'v*-*' | ForEach-Object FullName)
+    foreach ($root in $roots) { Copy-Plugin 'freecad' (Join-Path $root 'Mod\Mova3D') 'FreeCAD' }
+}
+
+$blender = Join-Path $env:APPDATA 'Blender Foundation\Blender'
+if (Test-Path $blender) {
+    foreach ($version in Get-ChildItem $blender -Directory | Where-Object Name -Match '^\d+\.\d+$') {
+        Copy-Plugin 'blender' (Join-Path $version.FullName 'scripts\addons\mova3d') "Blender $($version.Name)"
+    }
+}
+
+Write-Host ''
+if ($script:installed -eq 0) {
+    Write-Host '対応するCAD (Fusion / FreeCAD / Blender) が見つかりませんでした。'
+    Write-Host 'インストール直後の場合は、CADを一度起動してから、もう一度実行してください。'
+    Write-Host 'SolidCraft / SolidWorks / Inventor / Rhino / SketchUp はアドイン不要です。'
+    return
+}
+Write-Host '起動中のCADは再起動してください。次のCADは、初回だけ有効化が必要です。'
+Write-Host '  Fusion  : Shift+S ->「アドイン」で Mova3D を実行し、「起動時に実行」をオン'
+Write-Host '  Blender : 編集 -> プリファレンス -> アドオン で Mova3D にチェック'

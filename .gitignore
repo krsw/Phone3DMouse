@@ -1,0 +1,20 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+
+# 手元の環境だけの設定
+local.properties
+.idea/
+*.iml
+.vscode/
+.claude/
+
+# 配布物と署名鍵 (鍵は絶対に公開しない)
+*.apk
+*.aab
+*.jks
+*.keystore
+
+__pycache__/
+*.hprof
