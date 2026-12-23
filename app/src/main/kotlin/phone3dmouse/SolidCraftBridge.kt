@@ -1,4 +1,4 @@
-package mova3d
+package phone3dmouse
 
 import java.io.IOException
 import java.net.InetAddress
@@ -110,7 +110,7 @@ class SolidCraftBridge(port: Int) : CadLink {
             socket.tcpNoDelay = true
             val reader = socket.getInputStream().bufferedReader()
             if (reader.readLine()?.contains("\"$APP\"") != true) return
-            socket.getOutputStream().write("""{"t":"hello","server":"Mova3D","device":"Mova3D"}""".plus("\n").toByteArray())
+            socket.getOutputStream().write("""{"t":"hello","server":"Phone3DMouse","device":"Phone3DMouse"}""".plus("\n").toByteArray())
             clients += socket
             println("アドイン接続: $APP")
             while (reader.readLine() != null) Unit

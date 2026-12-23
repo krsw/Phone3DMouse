@@ -1,4 +1,4 @@
-package mova3d.android
+package phone3dmouse.android
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -104,7 +104,7 @@ class MainActivity : Activity() {
         val mode = if (Build.VERSION.SDK_INT >= 29) WifiManager.WIFI_MODE_FULL_LOW_LATENCY
         else @Suppress("DEPRECATION") WifiManager.WIFI_MODE_FULL_HIGH_PERF
         wifiLock = applicationContext.getSystemService(WifiManager::class.java)
-            ?.createWifiLock(mode, "Mova3D")?.apply { acquire() }
+            ?.createWifiLock(mode, "Phone3DMouse")?.apply { acquire() }
         val address = prefs.getString("address", "")!!
         if (address.isEmpty()) showSettings() else link.connect(address, prefs.getString("pin", "")!!)
     }
@@ -141,7 +141,7 @@ class MainActivity : Activity() {
     private fun showStatus() {
         val (text, color) = when (state) {
             LinkState.OFF -> "未接続\nここを押してPCを登録" to WARN
-            LinkState.CONNECTING -> "PCに接続中…\nPCでMova3Dを起動してください" to WARN
+            LinkState.CONNECTING -> "PCに接続中…\nPCでPhone3DMouseを起動してください" to WARN
             LinkState.DENIED -> "PINが違います\nここを押して入力し直してください" to WARN
             LinkState.LOCKED -> "PINの間違いが続きました\n1分待ってからやり直してください" to WARN
             LinkState.CONNECTED -> target.ifEmpty { "接続済み" } to TEXT
@@ -170,7 +170,7 @@ class MainActivity : Activity() {
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(8), dp(24), 0)
-            addView(label("PCでMova3Dを起動し、スマホを同じWi-Fiにつないでください。"))
+            addView(label("PCでPhone3DMouseを起動し、スマホを同じWi-Fiにつないでください。"))
             addView(label("PCのアドレス"))
             addView(address)
             addView(searchButton)

@@ -1,14 +1,14 @@
-"""Mova3D: Blender 用アドオン。"""
+"""Phone3DMouse: Blender 用アドオン。"""
 import math
 import traceback
 
 import bpy
 from mathutils import Euler, Matrix, Vector
 
-from . import mova3d_core as core
+from . import phone3dmouse_core as core
 
 bl_info = {
-    "name": "Mova3D",
+    "name": "Phone3DMouse",
     "description": "スマートフォンを3Dマウスの代わりに使う",
     "version": (1, 0, 0),
     "blender": (4, 0, 0),

@@ -1,4 +1,4 @@
-package mova3d
+package phone3dmouse
 
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
@@ -55,14 +55,14 @@ fun createServer(port: Int, guard: PinGuard, router: Router): ApplicationEngine 
 fun startDiscovery(port: Int) {
     val socket = DatagramSocket(port)
     val name = runCatching { InetAddress.getLocalHost().hostName }.getOrDefault("PC")
-    val reply = "MOVA3D $port $name".toByteArray()
+    val reply = "PHONE3DMOUSE $port $name".toByteArray()
     thread(isDaemon = true, name = "discovery") {
         val packet = DatagramPacket(ByteArray(64), 64)
         while (true) {
             packet.length = 64
             runCatching {
                 socket.receive(packet)
-                if (String(packet.data, 0, packet.length) == "MOVA3D?") {
+                if (String(packet.data, 0, packet.length) == "PHONE3DMOUSE?") {
                     socket.send(DatagramPacket(reply, reply.size, packet.socketAddress))
                 }
             }

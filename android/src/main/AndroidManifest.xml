@@ -9,7 +9,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_launcher"
-        android:label="Mova3D"
+        android:label="Phone3DMouse"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
         <activity

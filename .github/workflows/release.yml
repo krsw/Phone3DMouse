@@ -23,7 +23,7 @@ jobs:
           java-version: 21
       - name: タグとバージョンの一致を確認
         run: |
-          version=$(sed -n 's/^mova3dVersion=//p' gradle.properties | tr -d '\r')
+          version=$(sed -n 's/^phone3dmouseVersion=//p' gradle.properties | tr -d '\r')
           if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::タグ $GITHUB_REF_NAME と gradle.properties の $version が一致しません"
             exit 1
@@ -31,25 +31,25 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: 署名鍵を用意
         env:
-          KEYSTORE_BASE64: ${{ secrets.MOVA3D_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.PHONE3DMOUSE_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Secrets に MOVA3D_KEYSTORE_BASE64 がありません"
+            echo "::error::Secrets に PHONE3DMOUSE_KEYSTORE_BASE64 がありません"
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mova3d.jks"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/phone3dmouse.jks"
       - name: テストとビルド
         env:
-          MOVA3D_KEYSTORE_PASSWORD: ${{ secrets.MOVA3D_KEYSTORE_PASSWORD }}
-          MOVA3D_KEY_ALIAS: ${{ secrets.MOVA3D_KEY_ALIAS }}
+          PHONE3DMOUSE_KEYSTORE_PASSWORD: ${{ secrets.PHONE3DMOUSE_KEYSTORE_PASSWORD }}
+          PHONE3DMOUSE_KEY_ALIAS: ${{ secrets.PHONE3DMOUSE_KEY_ALIAS }}
         run: |
-          export MOVA3D_KEYSTORE="$RUNNER_TEMP/mova3d.jks"
+          export PHONE3DMOUSE_KEYSTORE="$RUNNER_TEMP/phone3dmouse.jks"
           python plugins/tests/test_core.py
           ./gradlew.bat --no-configuration-cache :app:test :android:testDebugUnitTest :app:windowsZip :android:assembleRelease
-          cp android/build/outputs/apk/release/android-release.apk "Mova3D-android-$VERSION.apk"
+          cp android/build/outputs/apk/release/android-release.apk "Phone3DMouse-android-$VERSION.apk"
       - name: Releaseの下書きを作成
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --generate-notes --title "Mova3D $VERSION" \
-            "app/build/release/Mova3D-windows-$VERSION.zip" "Mova3D-android-$VERSION.apk"
+          gh release create "$GITHUB_REF_NAME" --draft --generate-notes --title "Phone3DMouse $VERSION" \
+            "app/build/release/Phone3DMouse-windows-$VERSION.zip" "Phone3DMouse-android-$VERSION.apk"

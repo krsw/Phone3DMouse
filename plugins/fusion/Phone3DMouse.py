@@ -1,4 +1,4 @@
-"""Mova3D: Autodesk Fusion 用アドイン。"""
+"""Phone3DMouse: Autodesk Fusion 用アドイン。"""
 import math
 import time
 import traceback
@@ -6,9 +6,9 @@ import traceback
 import adsk.core
 import adsk.fusion
 
-from . import mova3d_core as core
+from . import phone3dmouse_core as core
 
-EVENT_ID = "Mova3D.Motion"
+EVENT_ID = "Phone3DMouse.Motion"
 
 app = None
 link = None
@@ -42,7 +42,7 @@ class MotionHandler(adsk.core.CustomEventHandler):
             if ended or views:
                 pivot = None
         except Exception:
-            app.log("Mova3D: " + traceback.format_exc())
+            app.log("Phone3DMouse: " + traceback.format_exc())
 
 
 def model_center():

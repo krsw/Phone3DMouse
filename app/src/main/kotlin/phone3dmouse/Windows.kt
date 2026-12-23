@@ -1,4 +1,4 @@
-package mova3d
+package phone3dmouse
 
 import com.sun.jna.platform.win32.BaseTSD
 import com.sun.jna.platform.win32.Kernel32

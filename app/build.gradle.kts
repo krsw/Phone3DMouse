@@ -32,13 +32,13 @@ java {
 }
 
 application {
-    mainClass.set("mova3d.MainKt")
-    applicationName = "mova3d"
+    mainClass.set("phone3dmouse.MainKt")
+    applicationName = "phone3dmouse"
 }
 
-// ---- 配布用zip: Javaを同梱した Mova3D.exe とCADアドインをまとめる ----
+// ---- 配布用zip: Javaを同梱した Phone3DMouse.exe とCADアドインをまとめる ----
 
-val appVersion = providers.gradleProperty("mova3dVersion").get()
+val appVersion = providers.gradleProperty("phone3dmouseVersion").get()
 val packageRoot = layout.buildDirectory.dir("package")
 
 val cleanPackage by tasks.registering(Delete::class) {
@@ -46,18 +46,18 @@ val cleanPackage by tasks.registering(Delete::class) {
 }
 
 val packageExe by tasks.registering(Exec::class) {
-    description = "Javaを同梱した Mova3D.exe を作る (Windows専用)"
+    description = "Javaを同梱した Phone3DMouse.exe を作る (Windows専用)"
     dependsOn(tasks.installDist, cleanPackage)
     val jdk = javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath
     commandLine(
         jdk.file("bin/jpackage.exe").asFile.path,
         "--type", "app-image",
-        "--name", "Mova3D",
+        "--name", "Phone3DMouse",
         "--app-version", appVersion,
-        "--input", layout.buildDirectory.dir("install/mova3d/lib").get().asFile.path,
+        "--input", layout.buildDirectory.dir("install/phone3dmouse/lib").get().asFile.path,
         "--main-jar", "app.jar",
         "--main-class", application.mainClass.get(),
-        "--icon", rootProject.file("packaging/windows/mova3d.ico").path,
+        "--icon", rootProject.file("packaging/windows/phone3dmouse.ico").path,
         "--win-console",
         "--dest", packageRoot.get().asFile.path,
     )
@@ -67,10 +67,10 @@ tasks.register<Zip>("windowsZip") {
     group = "distribution"
     description = "はじめての人がそのまま使える配布用zipを作る"
     dependsOn(packageExe)
-    archiveFileName = "Mova3D-windows-$appVersion.zip"
+    archiveFileName = "Phone3DMouse-windows-$appVersion.zip"
     destinationDirectory = layout.buildDirectory.dir("release")
-    into("Mova3D") {
-        from(packageRoot.map { it.dir("Mova3D") })
+    into("Phone3DMouse") {
+        from(packageRoot.map { it.dir("Phone3DMouse") })
         from(rootProject.file("packaging/windows")) { include("*.bat", "*.txt") }
         from(rootProject.files("LICENSE", "THIRD_PARTY.md"))
         into("licenses") { from(rootProject.file("packaging/licenses")) }

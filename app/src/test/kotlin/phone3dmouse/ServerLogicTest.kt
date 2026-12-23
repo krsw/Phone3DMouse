@@ -1,4 +1,4 @@
-package mova3d
+package phone3dmouse
 
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

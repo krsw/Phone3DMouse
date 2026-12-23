@@ -1,3 +1,3 @@
-import mova3d_freecad
+import phone3dmouse_freecad
 
-mova3d_freecad.start()
+phone3dmouse_freecad.start()

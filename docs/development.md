@@ -21,7 +21,7 @@ PCの受信サーバー:
 ```
 
 ```powershell
-.\app\build\install\mova3d\bin\mova3d.bat
+.\app\build\install\phone3dmouse\bin\phone3dmouse.bat
 ```
 
 スマホのアプリ (USBデバッグを有効にして接続):
@@ -60,24 +60,24 @@ Windows用のzipは `app\build\release` にできます。
 リポジトリの外に保管し、バックアップを取ってください。パスワードは実行中に聞かれます。
 
 ```powershell
-keytool -genkeypair -v -keystore "$HOME\mova3d.jks" -alias mova3d -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore "$HOME\phone3dmouse.jks" -alias phone3dmouse -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 GitHubのリポジトリの Settings → Secrets and variables → Actions に、次の3つを登録します。
 
 | 名前 | 値 |
 |---|---|
-| `MOVA3D_KEYSTORE_BASE64` | 下のコマンドでクリップボードに入る文字列 |
-| `MOVA3D_KEYSTORE_PASSWORD` | 鍵を作るときに決めたパスワード |
-| `MOVA3D_KEY_ALIAS` | `mova3d` |
+| `PHONE3DMOUSE_KEYSTORE_BASE64` | 下のコマンドでクリップボードに入る文字列 |
+| `PHONE3DMOUSE_KEYSTORE_PASSWORD` | 鍵を作るときに決めたパスワード |
+| `PHONE3DMOUSE_KEY_ALIAS` | `phone3dmouse` |
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\mova3d.jks")) | Set-Clipboard
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\phone3dmouse.jks")) | Set-Clipboard
 ```
 
 ### 公開のたびに
 
-1. `gradle.properties` の `mova3dVersion` を上げてコミットする
+1. `gradle.properties` の `phone3dmouseVersion` を上げてコミットする
 2. 同じ番号のタグをpushする
 
    ```powershell

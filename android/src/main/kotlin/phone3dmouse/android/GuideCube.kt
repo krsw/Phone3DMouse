@@ -1,4 +1,4 @@
-package mova3d.android
+package phone3dmouse.android
 
 import kotlin.math.cos
 import kotlin.math.exp

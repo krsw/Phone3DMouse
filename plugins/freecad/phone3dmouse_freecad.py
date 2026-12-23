@@ -1,4 +1,4 @@
-"""Mova3D: FreeCAD 用アドオン。"""
+"""Phone3DMouse: FreeCAD 用アドオン。"""
 import math
 import traceback
 
@@ -7,7 +7,7 @@ import FreeCADGui
 from pivy import coin
 from PySide import QtCore
 
-import mova3d_core as core
+import phone3dmouse_core as core
 
 _link = None
 _timer = None
@@ -51,7 +51,7 @@ def _poll():
         if ended or views:
             _pivot = None
     except Exception:
-        FreeCAD.Console.PrintError("Mova3D: " + traceback.format_exc() + "\n")
+        FreeCAD.Console.PrintError("Phone3DMouse: " + traceback.format_exc() + "\n")
 
 
 def _model_center(view):

@@ -4,7 +4,7 @@
 	"id": "7d1c7b0e-6a53-4f0f-9a86-3c0f6d0a9b41",
 	"author": "",
 	"description": {
-		"": "スマートフォンを3Dマウスの代わりに使う (Mova3D)"
+		"": "スマートフォンを3Dマウスの代わりに使う (Phone3DMouse)"
 	},
 	"version": "1.0.0",
 	"runOnStartup": true,

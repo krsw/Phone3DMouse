@@ -11,6 +11,6 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
 }
 
-rootProject.name = "Mova3D"
+rootProject.name = "Phone3DMouse"
 include("app")      // PC側の受信サーバー
 include("android")  // スマホ側のアプリ

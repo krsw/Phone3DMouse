@@ -1,4 +1,4 @@
-"""Mova3D: 各CADアドインの共通部分 (受信サーバーとの通信とカメラ計算)。
+"""Phone3DMouse: 各CADアドインの共通部分 (受信サーバーとの通信とカメラ計算)。
 
 回転・移動は「画面上でモデルがどう動いて見えるか」で表す。詳細は Protocol.kt を参照。
 """
@@ -25,7 +25,7 @@ class Link:
         self._motion = None
         self._views = []
         self._ended = False
-        self._thread = threading.Thread(target=self._run, name="Mova3D", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="Phone3DMouse", daemon=True)
 
     def start(self):
         self._thread.start()

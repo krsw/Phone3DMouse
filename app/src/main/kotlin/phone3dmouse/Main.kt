@@ -1,4 +1,4 @@
-package mova3d
+package phone3dmouse
 
 import java.io.File
 import java.io.IOException
@@ -14,7 +14,7 @@ fun main(args: Array<String>) {
     val port = args.firstOrNull()?.let { text ->
         text.toIntOrNull()?.takeIf { it in 1..65535 } ?: fail("ポート番号が正しくありません: $text")
     } ?: DEFAULT_PORT
-    val folder = File(System.getProperty("user.home"), ".mova3d")
+    val folder = File(System.getProperty("user.home"), ".phone3dmouse")
     val guard = PinGuard.load(File(folder, "pin.txt"))
     val userProfiles = File(folder, "profiles.properties")
     val profiles = try {
@@ -32,7 +32,7 @@ fun main(args: Array<String>) {
         server.start(wait = false)
     } catch (e: IOException) {
         fail(
-            "起動できませんでした。Mova3Dが既に起動していないか確認してください。\n" +
+            "起動できませんでした。Phone3DMouseが既に起動していないか確認してください。\n" +
                 "  (ポート $port または $PLUGIN_PORT が使用中です: ${e.message})"
         )
     }
@@ -44,7 +44,7 @@ fun main(args: Array<String>) {
 private fun showGuide(port: Int, pin: String) {
     val addresses = localAddresses()
     println()
-    println("  Mova3D を起動しました")
+    println("  Phone3DMouse を起動しました")
     println()
     println("    PIN      : $pin")
     println("    アドレス : " + addresses.joinToString(" / ") { "$it:$port" }.ifEmpty { "(なし)" })
@@ -53,10 +53,10 @@ private fun showGuide(port: Int, pin: String) {
         println("  PCがネットワークにつながっていません。Wi-Fiなどにつないで、起動し直してください。")
     } else if (port == DEFAULT_PORT) {
         println("  1. スマホを、このPCと同じWi-Fiにつなぐ")
-        println("  2. スマホのMova3Dアプリの「設定」で「PCを探す」を押す")
+        println("  2. スマホのPhone3DMouseアプリの「設定」で「PCを探す」を押す")
         println("  3. 上のPINを入力して「保存して接続」を押す")
     } else {
-        println("  スマホのMova3Dアプリの「設定」に、上のアドレスとPINを入力してください。")
+        println("  スマホのPhone3DMouseアプリの「設定」に、上のアドレスとPINを入力してください。")
     }
     println()
     println("  使っている間は、この画面を開いたままにしてください。閉じると終了します。")

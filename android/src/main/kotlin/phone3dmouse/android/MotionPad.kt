@@ -1,4 +1,4 @@
-package mova3d.android
+package phone3dmouse.android
 
 import android.annotation.SuppressLint
 import android.content.Context

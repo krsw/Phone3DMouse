@@ -8,17 +8,17 @@ repositories {
     mavenCentral()
 }
 
-val appVersion = providers.gradleProperty("mova3dVersion").get()
+val appVersion = providers.gradleProperty("phone3dmouseVersion").get()
 
 // 配布用APKの署名。環境変数がなければ署名なしになる (docs/development.md 参照)
-val keystorePath: String? = System.getenv("MOVA3D_KEYSTORE")
+val keystorePath: String? = System.getenv("PHONE3DMOUSE_KEYSTORE")
 
 android {
-    namespace = "mova3d.android"
+    namespace = "phone3dmouse.android"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "mova3d.android"
+        applicationId = "io.github.krsw.phone3dmouse"
         minSdk = 26
         targetSdk = 35
         versionCode = appVersion.split('.').map(String::toInt).let { (a, b, c) -> a * 10000 + b * 100 + c }
@@ -28,9 +28,9 @@ android {
     if (keystorePath != null) {
         signingConfigs.create("release") {
             storeFile = file(keystorePath)
-            storePassword = System.getenv("MOVA3D_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("MOVA3D_KEY_ALIAS")
-            keyPassword = System.getenv("MOVA3D_KEYSTORE_PASSWORD")
+            storePassword = System.getenv("PHONE3DMOUSE_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("PHONE3DMOUSE_KEY_ALIAS")
+            keyPassword = System.getenv("PHONE3DMOUSE_KEYSTORE_PASSWORD")
         }
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }

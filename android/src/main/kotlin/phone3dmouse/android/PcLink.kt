@@ -1,4 +1,4 @@
-package mova3d.android
+package phone3dmouse.android
 
 import android.os.Handler
 import android.os.Looper
@@ -107,7 +107,7 @@ class PcLink(private val onState: (LinkState) -> Unit, private val onTarget: (ap
                 DatagramSocket().use { s ->
                     s.broadcast = true
                     s.soTimeout = 300
-                    val question = "MOVA3D?".toByteArray()
+                    val question = "PHONE3DMOUSE?".toByteArray()
                     repeat(4) {
                         for (target in broadcastAddresses()) {
                             runCatching { s.send(DatagramPacket(question, question.size, target, port)) }
@@ -117,7 +117,7 @@ class PcLink(private val onState: (LinkState) -> Unit, private val onTarget: (ap
                                 val packet = DatagramPacket(ByteArray(256), 256)
                                 s.receive(packet)
                                 val p = String(packet.data, 0, packet.length).split(' ', limit = 3)
-                                if (p.size == 3 && p[0] == "MOVA3D") {
+                                if (p.size == 3 && p[0] == "PHONE3DMOUSE") {
                                     found += FoundPc("${packet.address.hostAddress}:${p[1]}", p[2])
                                 }
                             }

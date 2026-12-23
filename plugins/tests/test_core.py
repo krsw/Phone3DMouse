@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import mova3d_core as core
+import phone3dmouse_core as core
 
 # 原点を +Z 側から見る。画面の右=+X、上=+Y
 EYE, FORWARD, UP, ORIGIN = (0, 0, 10), (0, 0, -1), (0, 1, 0), (0, 0, 0)

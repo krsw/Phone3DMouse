@@ -1,4 +1,4 @@
-package mova3d.android
+package phone3dmouse.android
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
