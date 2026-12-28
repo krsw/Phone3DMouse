@@ -18,6 +18,9 @@ Your gestures go to whichever app is in front on the PC. Nothing is sent to unsu
 | Fusion / FreeCAD / Blender | Add-in | Yes (the cursor does not move) |
 | SolidWorks / Inventor / Rhino / SketchUp | Mouse emulation | The cursor is borrowed while you move the view, then returns to where it was |
 
+Fusion, FreeCAD, Blender and SolidCraft have been tested. SolidWorks, Inventor, Rhino and SketchUp have not yet been tested with the actual software.
+If something does not work, please let us know in [Issues](../../issues).
+
 ## What you need
 
 - A PC with 64-bit Windows 10 or 11

@@ -18,6 +18,9 @@ Android端末を、3D CAD用の左手デバイス（3Dマウスの代用品）�
 | Fusion / FreeCAD / Blender | 専用アドイン | 使える（カーソルは動かない） |
 | SolidWorks / Inventor / Rhino / SketchUp | マウス代行 | 視点操作中だけカーソルを借り、終わると元の位置へ戻す |
 
+Fusion / FreeCAD / Blender / SolidCraft は動作確認済みです。SolidWorks / Inventor / Rhino / SketchUp は、実際のソフトではまだ確認していません。
+うまく動かない場合は、[Issues](../../issues) で知らせてください。
+
 ## 必要なもの
 
 - Windows 10 / 11（64ビット）のPC
