@@ -23,7 +23,7 @@ class MotionPad(
         color = 0xFF546E7A.toInt(); style = Paint.Style.STROKE; strokeWidth = 2 * density
     }
     private val knob = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF4FC3F7.toInt() }
-    private val guide = GuidePainter(density)
+    private val guide = GuidePainter(context)
     private val cube = GuideCube()
     private var startTouches: List<Touch> = emptyList()
     private var active: List<String> = emptyList()
@@ -39,7 +39,7 @@ class MotionPad(
     private var ticking = false
 
     init {
-        contentDescription = "視点操作パッド"
+        contentDescription = context.getString(R.string.pad_description)
         keepScreenOn = true
     }
 
@@ -118,7 +118,7 @@ class MotionPad(
         val x = if (!landscape) width / 2f else if (at.x * density < width / 2) width * 0.78f else width * 0.22f
         val y = if (landscape) height * 0.45f else if (at.y * density < height / 2) height * 0.74f else height * 0.24f
         val size = minOf(width, height) * if (landscape) 0.14f else 0.085f
-        guide.drawLive(canvas, cube, active.joinToString("・"), x, y, size)
+        guide.drawLive(canvas, cube, active.joinToString(context.getString(R.string.motion_separator)), x, y, size)
     }
 
     private fun drawStick(canvas: Canvas) {
@@ -138,11 +138,11 @@ class MotionPad(
         canvas.drawCircle(ox + dx, oy + dy, 30 * density, knob)
     }
 
-    private fun describe(m: Motion): List<String> = buildList {
-        if (m.rx != 0.0 || m.ry != 0.0) add("回転")
-        if (m.tx != 0.0 || m.ty != 0.0) add("移動")
-        if (m.tz > 0) add("拡大")
-        if (m.tz < 0) add("縮小")
-        if (m.rz != 0.0) add("傾き")
-    }
+    private fun describe(m: Motion): List<String> = buildList<Int> {
+        if (m.rx != 0.0 || m.ry != 0.0) add(R.string.orbit)
+        if (m.tx != 0.0 || m.ty != 0.0) add(R.string.pan)
+        if (m.tz > 0) add(R.string.zoom_in)
+        if (m.tz < 0) add(R.string.zoom_out)
+        if (m.rz != 0.0) add(R.string.roll)
+    }.map(context::getString)
 }

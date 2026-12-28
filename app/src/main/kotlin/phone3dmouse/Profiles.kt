@@ -37,9 +37,9 @@ object Profiles {
             fun value(key: String) = all["$app.$key"]
             Profile(
                 orbit = drag(value("orbit")!!),
-                pan = drag(requireNotNull(value("pan")) { "$app.pan がありません" }),
+                pan = drag(requireNotNull(value("pan")) { tr("$app.pan がありません", "$app.pan is missing") }),
                 invertWheel = value("zoom") == "wheel-",
-                speed = value("speed")?.let { requireNotNull(it.toDoubleOrNull()) { "$app.speed が数字ではありません: $it" } } ?: 1.0,
+                speed = value("speed")?.let { requireNotNull(it.toDoubleOrNull()) { tr("$app.speed が数字ではありません: $it", "$app.speed is not a number: $it") } } ?: 1.0,
                 views = View.entries.mapNotNull { v ->
                     value("view.${v.id}")?.let { keys -> v to keys.split(Regex("\\s+")).map(::chord) }
                 }.toMap(),
@@ -53,7 +53,7 @@ object Profiles {
     }
 
     private fun button(name: String): Button = Button.entries.find { it.name == name.uppercase() }
-        ?: throw IllegalArgumentException("不明なボタン名: $name")
+        ?: throw IllegalArgumentException(tr("不明なボタン名: $name", "Unknown button name: $name"))
 
     private fun chord(text: String): Chord = text.split('+').map(::key)
 
@@ -61,5 +61,5 @@ object Profiles {
         ?: Regex("f(\\d{1,2})").matchEntire(name)?.let { 0x6F + it.groupValues[1].toInt() }
         ?: Regex("num(\\d)").matchEntire(name)?.let { 0x60 + it.groupValues[1].toInt() }
         ?: name.singleOrNull()?.takeIf { it in 'a'..'z' || it in '0'..'9' }?.uppercaseChar()?.code
-        ?: throw IllegalArgumentException("不明なキー名: $name")
+        ?: throw IllegalArgumentException(tr("不明なキー名: $name", "Unknown key name: $name"))
 }

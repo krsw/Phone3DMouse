@@ -30,11 +30,11 @@ fun createServer(port: Int, guard: PinGuard, router: Router): ApplicationEngine 
                 val hello = withTimeoutOrNull(5_000) { (incoming.receiveCatching().getOrNull() as? Frame.Text)?.readText() }
                 val pin = (hello?.let(::parseMessage) as? Message.Hello)?.pin
                 if (pin == null || !guard.check(pin)) {
-                    if (guard.locked) println("PINの間違いが続いたため、1分間接続を受け付けません")
+                    if (guard.locked) println(tr("PINの間違いが続いたため、1分間接続を受け付けません", "Too many wrong PINs. Connections are blocked for 1 minute."))
                     send(if (guard.locked) "denied locked" else "denied")
                     return@webSocket close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "pin"))
                 }
-                println("スマホ接続")
+                println(tr("スマホ接続", "Phone connected"))
                 send("ok")
                 val subscription = router.onStatus { outgoing.trySend(Frame.Text(it)) }
                 try {
@@ -45,7 +45,7 @@ fun createServer(port: Int, guard: PinGuard, router: Router): ApplicationEngine 
                 } finally {
                     subscription.close()
                     router.handle(Message.End)
-                    println("スマホ切断")
+                    println(tr("スマホ切断", "Phone disconnected"))
                 }
             }
         }

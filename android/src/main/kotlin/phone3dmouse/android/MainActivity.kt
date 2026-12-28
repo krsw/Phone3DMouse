@@ -47,7 +47,7 @@ class MainActivity : Activity() {
         status = TextView(this).apply {
             textSize = 15f
             setTextColor(TEXT)
-            maxLines = 2
+            maxLines = 3
             setOnClickListener { showSettings() }
         }
         modeButton = flatButton("") {
@@ -59,7 +59,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             addView(status, LinearLayout.LayoutParams(0, WRAP, 1f))
             addView(modeButton, LinearLayout.LayoutParams(WRAP, dp(48)))
-            addView(flatButton("設定") { showSettings() }, LinearLayout.LayoutParams(WRAP, dp(48)).apply { marginStart = dp(8) })
+            addView(flatButton(getString(R.string.settings)) { showSettings() }, LinearLayout.LayoutParams(WRAP, dp(48)).apply { marginStart = dp(8) })
         }
         pad = MotionPad(this, engine, onMotion = { link.send(it.toLine()) }, onEnd = { link.send("end") })
         views = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -67,7 +67,7 @@ class MainActivity : Activity() {
             views.addView(LinearLayout(this).apply {
                 for ((label, id) in row) {
                     addView(
-                        flatButton(label) { link.send("view $id") },
+                        flatButton(getString(label)) { link.send("view $id") },
                         LinearLayout.LayoutParams(0, MATCH, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) },
                     )
                 }
@@ -80,8 +80,9 @@ class MainActivity : Activity() {
             addView(body, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(8) })
         }
         setContentView(root)
+        val m = dp(12)
+        root.setPadding(m, m, m, m) // Android 14以前では下のリスナーが呼ばれないことがある
         root.setOnApplyWindowInsetsListener { v, insets ->
-            val m = dp(12)
             if (Build.VERSION.SDK_INT >= 30) {
                 val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                 v.setPadding(i.left + m, i.top + m, i.right + m, i.bottom + m)
@@ -134,57 +135,59 @@ class MainActivity : Activity() {
     }
 
     private fun showMode() {
-        modeButton.text = if (engine.stick) "スティック式" else "パッド式"
+        modeButton.text = getString(if (engine.stick) R.string.mode_stick else R.string.mode_pad)
         pad.invalidate()
     }
 
     private fun showStatus() {
         val (text, color) = when (state) {
-            LinkState.OFF -> "未接続\nここを押してPCを登録" to WARN
-            LinkState.CONNECTING -> "PCに接続中…\nPCでPhone3DMouseを起動してください" to WARN
-            LinkState.DENIED -> "PINが違います\nここを押して入力し直してください" to WARN
-            LinkState.LOCKED -> "PINの間違いが続きました\n1分待ってからやり直してください" to WARN
-            LinkState.CONNECTED -> target.ifEmpty { "接続済み" } to TEXT
+            LinkState.OFF -> getString(R.string.status_off) to WARN
+            LinkState.CONNECTING -> getString(R.string.status_connecting) to WARN
+            LinkState.DENIED -> getString(R.string.status_denied) to WARN
+            LinkState.LOCKED -> getString(R.string.status_locked) to WARN
+            LinkState.CONNECTED -> target.ifEmpty { getString(R.string.status_connected) } to TEXT
         }
         status.text = text
         status.setTextColor(color)
     }
 
-    private fun describe(app: String, route: String) = when (route) {
-        "plugin" -> "$app\nアドインで操作"
-        "mouse" -> "$app\nマウス代行で操作"
-        else -> "$app\n対象外のアプリ"
-    }
+    private fun describe(app: String, route: String) = app + "\n" + getString(
+        when (route) {
+            "plugin" -> R.string.route_plugin
+            "mouse" -> R.string.route_mouse
+            else -> R.string.route_none
+        },
+    )
 
     private fun showSettings() {
         if (settings?.isShowing == true) return
-        val address = field("例: 192.168.1.10:8080", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, "address")
-        val pin = field("PCに表示された6桁", InputType.TYPE_CLASS_NUMBER, "pin")
+        val address = field(getString(R.string.address_hint), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI, "address")
+        val pin = field(getString(R.string.pin_hint), InputType.TYPE_CLASS_NUMBER, "pin")
         val bars = listOf("rotate", "pan", "zoom").associateWith { key ->
             SeekBar(this).apply {
                 max = 100
                 progress = prefs.getInt(key, 50)
             }
         }
-        val searchButton = flatButton("PCを探す") { search(it as Button, address) }
+        val searchButton = flatButton(getString(R.string.find_pc)) { search(it as Button, address) }
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(8), dp(24), 0)
-            addView(label("PCでPhone3DMouseを起動し、スマホを同じWi-Fiにつないでください。"))
-            addView(label("PCのアドレス"))
+            addView(label(getString(R.string.setup_note)))
+            addView(label(getString(R.string.pc_address)))
             addView(address)
             addView(searchButton)
-            addView(label("PIN"))
+            addView(label(getString(R.string.pin)))
             addView(pin)
-            addView(label("回転の速さ")); addView(bars["rotate"])
-            addView(label("移動の速さ")); addView(bars["pan"])
-            addView(label("ズームの速さ")); addView(bars["zoom"])
+            addView(label(getString(R.string.speed_rotate))); addView(bars["rotate"])
+            addView(label(getString(R.string.speed_pan))); addView(bars["pan"])
+            addView(label(getString(R.string.speed_zoom))); addView(bars["zoom"])
         }
         settings = AlertDialog.Builder(this)
-            .setTitle("設定")
+            .setTitle(R.string.settings)
             .setView(ScrollView(this).apply { addView(form) })
-            .setNegativeButton("キャンセル", null)
-            .setPositiveButton("保存して接続") { _, _ ->
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.save_connect) { _, _ ->
                 var host = address.text.toString().trim()
                 if (host.isNotEmpty() && ':' !in host) host += ":$DEFAULT_PORT"
                 prefs.edit().apply {
@@ -201,20 +204,20 @@ class MainActivity : Activity() {
 
     private fun search(button: Button, address: EditText) {
         button.isEnabled = false
-        button.text = "探しています…"
+        button.text = getString(R.string.searching)
         link.discover(DEFAULT_PORT) { found ->
             if (isDestroyed) return@discover
             button.isEnabled = true
             button.text = when (found.size) {
-                0 -> "見つかりません (もう一度探す)"
-                1 -> "見つかりました: ${found[0].name}"
-                else -> "PCを探す"
+                0 -> getString(R.string.not_found)
+                1 -> getString(R.string.found, found[0].name)
+                else -> getString(R.string.find_pc)
             }
             when (found.size) {
                 0 -> Unit
                 1 -> address.setText(found[0].address)
                 else -> AlertDialog.Builder(this)
-                    .setTitle("PCを選択")
+                    .setTitle(R.string.choose_pc)
                     .setItems(found.map { "${it.name} (${it.address})" }.toTypedArray()) { _, i ->
                         address.setText(found[i].address)
                     }
@@ -268,10 +271,10 @@ class MainActivity : Activity() {
         const val TEXT = 0xFFECEFF1.toInt()
         const val WARN = 0xFFFFB74D.toInt()
         val VIEWS = listOf(
-            "全体表示" to "fit", "等角" to "iso",
-            "正面" to "front", "背面" to "back",
-            "上" to "top", "下" to "bottom",
-            "左" to "left", "右" to "right",
+            R.string.view_fit to "fit", R.string.view_iso to "iso",
+            R.string.view_front to "front", R.string.view_back to "back",
+            R.string.view_top to "top", R.string.view_bottom to "bottom",
+            R.string.view_left to "left", R.string.view_right to "right",
         )
     }
 }

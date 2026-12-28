@@ -1,5 +1,6 @@
 package phone3dmouse.android
 
+import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -11,12 +12,14 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** 操作ガイドの描画。待機中の図解と、操作中に動く立方体で共用する。 */
-class GuidePainter(private val density: Float) {
-    private enum class Gesture(val fingers: String, val label: String, val result: Motion) {
-        ORBIT("1本指でドラッグ", "回転", Motion(ry = 0.75)),
-        PAN("2本指でドラッグ", "移動", Motion(tx = 0.22)),
-        ZOOM("2本指を広げる", "拡大", Motion(tz = 0.5)),
-        ROLL("2本指をひねる", "傾き", Motion(rz = -0.5)),
+class GuidePainter(private val context: Context) {
+    private val density = context.resources.displayMetrics.density
+
+    private enum class Gesture(val fingers: Int, val label: Int, val result: Motion) {
+        ORBIT(R.string.orbit_fingers, R.string.orbit, Motion(ry = 0.75)),
+        PAN(R.string.pan_fingers, R.string.pan, Motion(tx = 0.22)),
+        ZOOM(R.string.zoom_fingers, R.string.zoom_in, Motion(tz = 0.5)),
+        ROLL(R.string.roll_fingers, R.string.roll, Motion(rz = -0.5)),
     }
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -49,16 +52,16 @@ class GuidePainter(private val density: Float) {
         val unit = minOf(h * 0.36f, w * 0.12f)
         drawFingers(canvas, g, w * 0.18f, h / 2, unit)
         drawResult(canvas, g, w * 0.48f, h / 2, unit)
-        canvas.drawText(g.label, w * 0.81f, h / 2 - 2 * density, title)
-        canvas.drawText(g.fingers, w * 0.81f, h / 2 + 16 * density, note)
+        canvas.drawText(context.getString(g.label), w * 0.81f, h / 2 - 2 * density, title)
+        canvas.drawText(context.getString(g.fingers), w * 0.81f, h / 2 + 16 * density, note)
     }
 
     private fun drawTall(canvas: Canvas, g: Gesture, w: Float, h: Float) {
         val unit = minOf(h * 0.14f, w * 0.26f)
         drawFingers(canvas, g, w / 2, h * 0.2f, unit)
         drawResult(canvas, g, w / 2, h * 0.56f, unit)
-        canvas.drawText(g.label, w / 2, h * 0.83f, title)
-        canvas.drawText(g.fingers, w / 2, h * 0.83f + 18 * density, note)
+        canvas.drawText(context.getString(g.label), w / 2, h * 0.83f, title)
+        canvas.drawText(context.getString(g.fingers), w / 2, h * 0.83f + 18 * density, note)
     }
 
     private fun drawFingers(canvas: Canvas, g: Gesture, x: Float, y: Float, unit: Float) {

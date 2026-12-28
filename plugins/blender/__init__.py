@@ -9,7 +9,7 @@ from . import phone3dmouse_core as core
 
 bl_info = {
     "name": "Phone3DMouse",
-    "description": "スマートフォンを3Dマウスの代わりに使う",
+    "description": "Use your phone as a 3D mouse / スマートフォンを3Dマウスの代わりに使う",
     "version": (1, 0, 0),
     "blender": (4, 0, 0),
     "category": "3D View",

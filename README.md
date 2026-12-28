@@ -1,93 +1,94 @@
 # Phone3DMouse
 
-Android端末を、3D CAD用の左手デバイス（3Dマウスの代用品）にするアプリです。
-右手でマウスを使いながら、左手のスマホで視点を回したり動かしたりできます。
+English | [日本語](README.ja.md)
 
-*Use your Android phone as a 3D mouse for CAD on Windows: Fusion, FreeCAD, Blender, SolidWorks and more. (Japanese UI)*
+Phone3DMouse turns your Android phone into a left-hand controller for 3D CAD, as a stand-in for a 3D mouse.
+Rotate, pan and zoom the view with your left hand on the phone while your right hand stays on the mouse.
 
 ```
-スマホ ──Wi-Fi / USB──> PCの Phone3DMouse.exe ─┬─> CADのアドイン … カメラを直接操作
-                                               └─> マウス操作の代行 … アドインのないCAD
+Phone ──Wi-Fi / USB──> Phone3DMouse.exe on your PC ─┬─> CAD add-in ........ moves the camera directly
+                                                    └─> Mouse emulation ... for CAD without an add-in
 ```
 
-操作は、PCで最前面にあるアプリへ自動的に届きます。対象外のアプリには何も送りません。
+Your gestures go to whichever app is in front on the PC. Nothing is sent to unsupported apps.
 
-| ソフト | 方式 | 右手のマウスと同時に使えるか |
+| Software | Method | Can you use the mouse at the same time? |
 |---|---|---|
-| SolidCraft | 標準のデバイス連携機能 | 使える（カーソルは動かない） |
-| Fusion / FreeCAD / Blender | 専用アドイン | 使える（カーソルは動かない） |
-| SolidWorks / Inventor / Rhino / SketchUp | マウス代行 | 視点操作中だけカーソルを借り、終わると元の位置へ戻す |
+| SolidCraft | Built-in device support | Yes (the cursor does not move) |
+| Fusion / FreeCAD / Blender | Add-in | Yes (the cursor does not move) |
+| SolidWorks / Inventor / Rhino / SketchUp | Mouse emulation | The cursor is borrowed while you move the view, then returns to where it was |
 
-## 必要なもの
+## What you need
 
-- Windows 10 / 11（64ビット）のPC
-- Android 8.0以降のスマホ
-- 両方がつながる同じWi-Fi（USBでも使えます）
+- A PC with 64-bit Windows 10 or 11
+- A phone with Android 8.0 or later
+- Both on the same Wi-Fi network (USB also works)
 
-## はじめかた
+The app and the PC program appear in Japanese if your device is set to Japanese, and in English otherwise.
 
-### 1. ダウンロードする
+## Getting started
 
-[ダウンロードページ](../../releases/latest)から、次の2つを入手します。
+### 1. Download
 
-| ファイル | 使う場所 |
+Get these two files from the [download page](../../releases/latest).
+
+| File | Where to use it |
 |---|---|
-| `Phone3DMouse-windows-○○.zip` | PC。右クリック →「すべて展開」で展開します |
-| `Phone3DMouse-android-○○.apk` | スマホ。スマホのブラウザでダウンロードして開きます |
+| `Phone3DMouse-windows-<version>.zip` | PC. Right-click it and choose Extract All |
+| `Phone3DMouse-android-<version>.apk` | Phone. Download it in your phone's browser and open it |
 
-スマホで「不明なアプリのインストール」の確認が出たら、使っているブラウザに許可してください。
+If your phone asks about installing unknown apps, allow it for the browser you are using.
 
-### 2. CADの準備をする
+### 2. Set up your CAD software
 
-| 使うCAD | すること |
+| CAD software | What to do |
 |---|---|
-| Fusion / Blender / FreeCAD | 展開したフォルダの `install-plugins.bat` をダブルクリックし、CADを再起動 |
-| SolidCraft | 下の設定をオンにする |
-| SolidWorks / Inventor / Rhino / SketchUp | 何もしなくてよい |
+| Fusion / Blender / FreeCAD | Double-click `install-plugins.bat` in the extracted folder, then restart the CAD software |
+| SolidCraft | Turn on the setting described below |
+| SolidWorks / Inventor / Rhino / SketchUp | Nothing |
 
-次のCADは、初回だけ設定が必要です。
+These need to be set up once:
 
-- **Fusion**: `Shift+S` →「アドイン」で Phone3DMouse を実行し、「起動時に実行」をオン
-- **Blender**: 編集 → プリファレンス → アドオン で Phone3DMouse にチェック
-- **SolidCraft**: 環境設定の入力（Input）ページにある3Dマウス（3D mouse）の欄で
-  「このコンピューター上のデバイスアプリで操作」
-  （英語表示では Navigate with a device app on this computer）をオン。ポートは初期値の 8765 のままにします。
-  回転の中心・軸の反転・速度なども同じ画面の3Dマウス設定で変えられます。
+- **Fusion**: press `Shift+S`, open Add-Ins, run Phone3DMouse and turn on Run on Startup.
+- **Blender**: go to Edit → Preferences → Add-ons and check Phone3DMouse.
+- **SolidCraft**: in Preferences, open the Input page and find the 3D mouse section.
+  Turn on "Navigate with a device app on this computer" and leave the port at its default, 8765.
+  You can also change the rotation center, axis directions and speed there.
 
-### 3. PCで起動する
+### 3. Start it on your PC
 
-`Phone3DMouse.exe` をダブルクリックすると、6桁のPINが表示されます。使っている間は、この画面を開いたままにします。
+Double-click `Phone3DMouse.exe`. It shows a 6-digit PIN. Keep this window open while you use it.
 
-- 「WindowsによってPCが保護されました」と出たら、「詳細情報」→「実行」を押します（署名のない個人製アプリに出る表示です）。
-- ファイアウォールの確認が出たら、「プライベートネットワーク」を許可します。
+- If you see "Windows protected your PC", click More info → Run anyway. Windows shows this for apps that are not code-signed.
+- If the firewall asks, allow access on private networks.
 
-### 4. スマホとつなぐ
+### 4. Connect your phone
 
-1. スマホで Phone3DMouse を開きます。初回は設定画面が出て、自動でPCを探します。
-2. PCに表示されたPINを入力し、「保存して接続」を押します。
+1. Open Phone3DMouse on your phone. The first time, it opens Settings and looks for your PC automatically.
+2. Enter the PIN shown on your PC and tap Save and connect.
 
-CADを最前面にすると、スマホの左上にそのCADの名前が出ます。これで準備は完了です。
-2回目からは `Phone3DMouse.exe` とスマホのアプリを開くだけでつながります。
+Bring your CAD software to the front. When its name appears at the top left of the phone screen, you are ready.
+From then on, just open `Phone3DMouse.exe` and the phone app, and they connect by themselves.
 
-## 操作
+## Gestures
 
-| 指 | 動き |
+| Fingers | Movement |
 |---|---|
-| 1本 | 回転 |
-| 2本でドラッグ | 平行移動 |
-| 2本でピンチ | ズーム |
-| 2本でひねる | 画面内の傾き（アドイン方式のみ） |
+| 1 finger | Rotate |
+| Drag with 2 fingers | Pan |
+| Pinch with 2 fingers | Zoom |
+| Twist 2 fingers | Roll the view (not available with mouse emulation) |
 
-待機中は操作の図解を表示し、触れている間は手元の立方体が同じ向きに動きます。
-立方体は操作の向きを示す目安で、CADの現在の視点とは連動しません。
+The pad shows a guide to the gestures when idle. While you touch it, a cube on the phone moves in the same direction.
+The cube only shows the direction of your gesture. It does not follow the current view in your CAD software.
 
-- **スティック式**: 触れた位置からずらしている間、動き続けます。3Dマウスに近い操作感です。
-- **パッド式**: 指を動かした分だけ動きます。
+- **Stick mode**: the view keeps moving while your finger is away from where it first touched. This feels closer to a 3D mouse.
+- **Pad mode**: the view moves only as far as your finger does.
 
-## マウス代行の割り当てを変える・CADを追加する
+## Changing mouse emulation or adding CAD software
 
-`%USERPROFILE%\.phone3dmouse\profiles.properties` に書き、Phone3DMouse.exe を起動し直します。書式と標準の割り当ては
-[profiles.properties](app/src/main/resources/profiles.properties) を見てください。
+Write your settings in `%USERPROFILE%\.phone3dmouse\profiles.properties` and restart Phone3DMouse.exe.
+See [profiles.properties](app/src/main/resources/profiles.properties) for the format and the defaults.
 
 ```properties
 mycad.orbit=shift+middle
@@ -96,36 +97,36 @@ mycad.zoom=wheel
 mycad.view.fit=f
 ```
 
-## 困ったとき
+## Troubleshooting
 
-- **PCが見つからない・つながらない**: スマホとPCが同じWi-Fiか確認してください。来客用（ゲスト）Wi-Fiではつながらないことがあります。
-  PCのネットワークが「パブリック」だとブロックされるので、Windowsの設定 → ネットワークとインターネット で「プライベート」にします。
-- **見つからないがWi-Fiは同じ**: PCの画面に出ているアドレスを、スマホの設定に直接入力してください。
-- **「PINの間違いが続きました」と出る**: 5回間違えると、正しいPINも1分間受け付けません。待ってからやり直してください。
-- **「対象外のアプリ」と出る**: CADの画面を一度クリックして最前面にしてください。
-  SolidCraftでは、「CADの準備をする」の設定がオンで「接続済み」と表示されているかも確認してください。
-- **「起動できませんでした」と出る**: Phone3DMouseが既に起動していないか確認してください。ほかのアプリが8080番ポートを使っている場合は、
-  `Phone3DMouse.exe 8090` のように番号を付けて起動し、スマホにも `アドレス:8090` と入力します（「PCを探す」は使えません）。
-- **CADを管理者として実行している**: Windowsの制限でマウス代行が届きません。Phone3DMouse.exe も管理者として起動してください。
-- **PINを変えたい**: `%USERPROFILE%\.phone3dmouse\pin.txt` を消して起動し直します。
-- **Wi-Fiを使わずUSBでつなぎたい**: スマホのUSBデバッグを有効にしてつなぎ、
-  [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) の `adb` で次を実行します。
-  スマホの設定では、アドレスに `127.0.0.1:8080` と入力します。
+- **The PC is not found, or the phone cannot connect**: check that both are on the same Wi-Fi network. Guest Wi-Fi often blocks this.
+  Windows may also block the connection if the network is set to Public. Change it to Private in Settings → Network & internet.
+- **Same Wi-Fi, but the PC is still not found**: type the address shown on the PC into Settings on the phone.
+- **"Too many wrong PINs"**: after 5 wrong tries, even the correct PIN is refused for 1 minute. Wait, then try again.
+- **"Unsupported app"**: click the CAD window once to bring it to the front.
+  For SolidCraft, also check that the setting in "Set up your CAD software" is on and shows as connected.
+- **"Could not start"**: check whether Phone3DMouse is already running. If another app uses port 8080, start it with a different
+  number, such as `Phone3DMouse.exe 8090`, and enter `address:8090` on the phone. Find PC does not work in this case.
+- **Your CAD software runs as administrator**: Windows blocks mouse emulation from reaching it. Run Phone3DMouse.exe as administrator too.
+- **You want a new PIN**: delete `%USERPROFILE%\.phone3dmouse\pin.txt` and restart Phone3DMouse.exe.
+- **You want to use USB instead of Wi-Fi**: turn on USB debugging on the phone, connect it, and run this with `adb` from the
+  [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
+  Then enter `127.0.0.1:8080` as the address on the phone.
 
   ```powershell
   adb reverse tcp:8080 tcp:8080
   ```
 
-## 安全に使うために
+## Staying safe
 
-通信は暗号化していません。自宅など、信頼できるネットワークで使ってください。
-PINを知っている人は、同じネットワークからCADの視点を操作できます。PINは他人に見せないでください。
+The connection is not encrypted. Use it on a network you trust, such as your home network.
+Anyone on the same network who knows the PIN can move your CAD view, so keep the PIN to yourself.
 
-## 開発者向け
+## For developers
 
-ソースからのビルド、テスト、配布物の作り方は [docs/development.md](docs/development.md) にあります。
-同梱しているソフトウェアのライセンスは [THIRD_PARTY.md](THIRD_PARTY.md) を見てください。
+See [docs/development.md](docs/development.md) (in Japanese) for building from source, testing and making releases.
+Licenses of the bundled software are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-## ライセンス
+## License
 
 [MIT License](LICENSE)

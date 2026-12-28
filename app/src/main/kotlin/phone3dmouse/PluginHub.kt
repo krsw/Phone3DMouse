@@ -56,11 +56,11 @@ class PluginHub(port: Int) : CadLink {
             val reader = socket.getInputStream().bufferedReader()
             val app = reader.readLine()?.takeIf { it.startsWith("app ") }?.substring(4)?.trim()?.lowercase() ?: return
             clients[socket] = app
-            println("アドイン接続: $app")
+            println(tr("アドイン接続: $app", "Add-in connected: $app"))
             while (reader.readLine() != null) Unit
         } catch (_: IOException) {
         } finally {
-            clients.remove(socket)?.let { println("アドイン切断: $it") }
+            clients.remove(socket)?.let { println(tr("アドイン切断: $it", "Add-in disconnected: $it")) }
             socket.close()
         }
     }

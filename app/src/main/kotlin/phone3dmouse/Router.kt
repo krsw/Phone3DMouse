@@ -84,7 +84,7 @@ class Router(private val links: List<CadLink>, private val profiles: Map<String,
         try {
             block()
         } catch (e: Exception) { // 例外で定期処理が止まるのを防ぐ
-            System.err.println("処理エラー: $e")
+            System.err.println(tr("処理エラー: $e", "Error: $e"))
         }
     }
 }

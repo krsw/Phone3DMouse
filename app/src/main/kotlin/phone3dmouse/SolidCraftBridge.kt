@@ -112,11 +112,11 @@ class SolidCraftBridge(port: Int) : CadLink {
             if (reader.readLine()?.contains("\"$APP\"") != true) return
             socket.getOutputStream().write("""{"t":"hello","server":"Phone3DMouse","device":"Phone3DMouse"}""".plus("\n").toByteArray())
             clients += socket
-            println("アドイン接続: $APP")
+            println(tr("アドイン接続: $APP", "Add-in connected: $APP"))
             while (reader.readLine() != null) Unit
         } catch (_: IOException) {
         } finally {
-            if (clients.remove(socket)) println("アドイン切断: $APP")
+            if (clients.remove(socket)) println(tr("アドイン切断: $APP", "Add-in disconnected: $APP"))
             socket.close()
         }
     }

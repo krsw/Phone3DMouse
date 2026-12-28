@@ -12,7 +12,7 @@ const val SOLIDCRAFT_PORT = 8765 // SolidCraftの設定画面の初期値
 
 fun main(args: Array<String>) {
     val port = args.firstOrNull()?.let { text ->
-        text.toIntOrNull()?.takeIf { it in 1..65535 } ?: fail("ポート番号が正しくありません: $text")
+        text.toIntOrNull()?.takeIf { it in 1..65535 } ?: fail(tr("ポート番号が正しくありません: $text", "Invalid port number: $text"))
     } ?: DEFAULT_PORT
     val folder = File(System.getProperty("user.home"), ".phone3dmouse")
     val guard = PinGuard.load(File(folder, "pin.txt"))
@@ -20,7 +20,7 @@ fun main(args: Array<String>) {
     val profiles = try {
         Profiles.load(userProfiles)
     } catch (e: IllegalArgumentException) {
-        fail("設定ファイルに誤りがあります: ${e.message}\n  $userProfiles")
+        fail(tr("設定ファイルに誤りがあります: ${e.message}\n  $userProfiles", "There is a mistake in the settings file: ${e.message}\n  $userProfiles"))
     }
 
     try {
@@ -32,8 +32,12 @@ fun main(args: Array<String>) {
         server.start(wait = false)
     } catch (e: IOException) {
         fail(
-            "起動できませんでした。Phone3DMouseが既に起動していないか確認してください。\n" +
-                "  (ポート $port または $PLUGIN_PORT が使用中です: ${e.message})"
+            tr(
+                "起動できませんでした。Phone3DMouseが既に起動していないか確認してください。\n" +
+                    "  (ポート $port または $PLUGIN_PORT が使用中です: ${e.message})",
+                "Could not start. Check whether Phone3DMouse is already running.\n" +
+                    "  (Port $port or $PLUGIN_PORT is in use: ${e.message})",
+            )
         )
     }
 
@@ -44,29 +48,29 @@ fun main(args: Array<String>) {
 private fun showGuide(port: Int, pin: String) {
     val addresses = localAddresses()
     println()
-    println("  Phone3DMouse を起動しました")
+    println(tr("  Phone3DMouse を起動しました", "  Phone3DMouse is running"))
     println()
     println("    PIN      : $pin")
-    println("    アドレス : " + addresses.joinToString(" / ") { "$it:$port" }.ifEmpty { "(なし)" })
+    println(tr("    アドレス : ", "    Address  : ") + addresses.joinToString(" / ") { "$it:$port" }.ifEmpty { tr("(なし)", "(none)") })
     println()
     if (addresses.isEmpty()) {
-        println("  PCがネットワークにつながっていません。Wi-Fiなどにつないで、起動し直してください。")
+        println(tr("  PCがネットワークにつながっていません。Wi-Fiなどにつないで、起動し直してください。", "  This PC is not on a network. Connect it to Wi-Fi or Ethernet, then start Phone3DMouse again."))
     } else if (port == DEFAULT_PORT) {
-        println("  1. スマホを、このPCと同じWi-Fiにつなぐ")
-        println("  2. スマホのPhone3DMouseアプリの「設定」で「PCを探す」を押す")
-        println("  3. 上のPINを入力して「保存して接続」を押す")
+        println(tr("  1. スマホを、このPCと同じWi-Fiにつなぐ", "  1. Connect your phone to the same Wi-Fi network as this PC"))
+        println(tr("  2. スマホのPhone3DMouseアプリの「設定」で「PCを探す」を押す", "  2. In the Phone3DMouse app on your phone, open Settings and tap Find PC"))
+        println(tr("  3. 上のPINを入力して「保存して接続」を押す", "  3. Enter the PIN above and tap Save and connect"))
     } else {
-        println("  スマホのPhone3DMouseアプリの「設定」に、上のアドレスとPINを入力してください。")
+        println(tr("  スマホのPhone3DMouseアプリの「設定」に、上のアドレスとPINを入力してください。", "  In the Phone3DMouse app on your phone, open Settings and enter the address and PIN above."))
     }
     println()
-    println("  使っている間は、この画面を開いたままにしてください。閉じると終了します。")
+    println(tr("  使っている間は、この画面を開いたままにしてください。閉じると終了します。", "  Keep this window open while you use Phone3DMouse. Closing it quits the app."))
     println()
 }
 
 /** ダブルクリックで起動した場合、すぐ終わると理由を読めないので待つ。 */
 private fun fail(message: String): Nothing {
     System.err.println(message)
-    println("Enterキーを押すと閉じます。")
+    println(tr("Enterキーを押すと閉じます。", "Press Enter to close."))
     readlnOrNull()
     exitProcess(1)
 }
@@ -75,7 +79,7 @@ private fun fail(message: String): Nothing {
 private fun openSolidCraftBridge(): SolidCraftBridge? = try {
     SolidCraftBridge(SOLIDCRAFT_PORT).apply { start() }
 } catch (_: IOException) {
-    System.err.println("ポート $SOLIDCRAFT_PORT が使用中のため、SolidCraftには対応せずに起動します。")
+    System.err.println(tr("ポート $SOLIDCRAFT_PORT が使用中のため、SolidCraftには対応せずに起動します。", "Port $SOLIDCRAFT_PORT is in use, so Phone3DMouse is starting without SolidCraft support."))
     null
 }
 
